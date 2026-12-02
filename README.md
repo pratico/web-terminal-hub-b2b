@@ -1,61 +1,59 @@
-# Web Terminal Hub — Local Linux Process & Bash Session Orchestrator
+# Web Terminal Hub — Local Linux Process, Bash Session & Real-Time System Orchestrator
 
 🇬🇧 / 🇺🇸 **ENGLISH** | [🇮🇹 Vai alla versione in Italiano](#-italiano)
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-antoniangeloflore.com-0d6efd?style=flat-square)](https://antoniangeloflore.com)
-[![Stack](https://img.shields.io/badge/Stack-Linux%20Bash%20%7C%20Node.js%20%7C%20MySQL%20%7C%20Bootstrap%205-198754?style=flat-square)](https://github.com/pratico)
-[![Architecture](https://img.shields.io/badge/Architecture-Local--First%20Control%20Hub-dc3545?style=flat-square)](https://antoniangeloflore.com)
+[![Stack](https://img.shields.io/badge/Stack-Node.js%20%7C%20Vue%203%20TS%20%7C%20Socket.IO%20%7C%20Linux%20Bash-198754?style=flat-square)](https://github.com/pratico)
+[![Architecture](https://img.shields.io/badge/Architecture-Local--First%20Island%20Hub-dc3545?style=flat-square)](https://antoniangeloflore.com)
 
 ## Product Overview
 
-**Web Terminal Hub** is a local-first operational productivity hub built for **Linux environments** (requiring a native **Bash shell**), engineered to let developers, sysadmins, and single-operator SaaS founders manage multiple local microservices, daemons, and recurring Bash commands from a single centralized browser interface.
+**Web Terminal Hub** is a local-first operational productivity hub built for **Linux environments** (requiring a native **Bash shell**), engineered to let developers, sysadmins, and single-operator SaaS founders manage multiple local microservices, daemons, recurring Bash commands, and live system telemetry from a single centralized browser interface.
 
-Instead of scattering daily operations across dozens of terminal windows, loose notes, and repetitive manual CLI procedures, the operator controls an organized local console where every service, command preset, and session state is structured, reusable, and monitored in real time.
+It combines a deterministic **Node.js + Express + `node-pty` + `xterm.js`** terminal workspace with a collapsible, aaPanel-style **Vue 3 + TypeScript + Chart.js** real-time monitoring dashboard mounted in **Island Architecture**—delivering live CPU/RAM trends, active TCP port discovery, and instant process control without bloating or interfering with native shell streams.
 
-**Target Audience:** Single-operator B2B SaaS builders, technical agencies, DevOps/operations teams, and SMEs looking to eliminate CLI friction and manage complex multi-app environments with minimal cognitive load.
+**Target Audience:** Single-operator B2B SaaS builders, technical agencies, DevOps/operations teams, and SMEs looking to eliminate CLI friction and monitor complex multi-app environments with minimal cognitive load.
 
 ## The Problem Solved
 
 Managing multiple local Node.js, Python, or PHP services on a Linux workstation creates daily operational bottlenecks:
 
 - **Repetitive manual CLI typing:** Re-typing startup flags, log tailing commands, and Git/sync sequences dozens of times a day wastes time and introduces human typos.
-- **Scattered, untracked terminal sessions:** Switching back and forth across multiple open terminal tabs to check which service is running drains focus and slows down debugging.
-- **Undocumented operational runbooks:** Critical maintenance commands remain trapped in command history rather than stored as labeled, one-click presets.
+- **Scattered, untracked terminal sessions:** Switching back and forth across dozens of open terminal tabs to check which service is running drains focus and slows down debugging.
+- **Zero visibility on active ports and resource spikes:** Spotting which local app is bound to which port or causing CPU/RAM spikes normally requires running separate CLI tools (`htop`, `ss`, `ps`).
 - **Context loss across restarts:** System reboots or interrupted work sessions force the operator to manually reconstruct the entire local workspace from scratch.
 
-**Web Terminal Hub** eliminates these frictions at the root: recurring Bash commands become reusable one-click assets, multi-app sessions stay organized by project, and execution states persist cleanly in MySQL.
+**Web Terminal Hub** eliminates these frictions at the root: recurring Bash commands become reusable one-click assets, live system metrics and listening ports are surfaced in a **Vue 3 + TypeScript** dashboard, and session states persist atomically on disk with zero external database overhead.
 
 ## Operator Workflow
 
 1. **Local Hub Launch:** Start the lightweight Node.js service on your Linux machine and open the control dashboard in your local browser.
-2. **Session & Project Organization:** Create, label, and group terminal sessions by application, microservice, or environment so every context is immediately identifiable.
-3. **Reusable Bash Command Presets:** Save frequent CLI sequences once as structured, reusable commands ready to be triggered with a single click—zero re-typing.
-4. **Parallel Service Execution & Control:** Launch, stop, and monitor multiple local applications and background workers concurrently from a single unified view.
-5. **Persistent State Tracking:** Session metadata, command libraries, and execution states are persisted in MySQL, allowing instant resumption after any interruption.
-6. **End Result:** Faster daily operations, zero repetitive typing errors, and complete visibility over a multi-app Linux stack managed by a single operator.
+2. **Real-Time System & Port Telemetry (Vue 3 + TS):** Monitor live CPU %, RAM usage, Load Average, uptime, 60-second Chart.js trends, and active listening TCP ports resolved directly to their project folder names via Linux `/proc`.
+3. **Session & Project Organization:** Create, label, color-group, and drag-and-drop terminal sessions by application, microservice, or environment—with a collapsible sidebar and one-click expand/collapse across all terminals.
+4. **One-Click Process & Command Control:** Launch custom commands (e.g., `npm run dev`), trigger `Ctrl+C` interrupts, or jump directly to any shell straight from the Vue 3 dashboard.
+5. **Atomic JSON State Persistence:** Session metadata, working directories, command presets, colors, and terminal heights are persisted atomically on local JSON storage—zero external DB required.
 
 ## Key Features & Operational Benefits (ROI)
 
-- **Centralized Multi-App Control:** One clean browser interface to orchestrate multiple local Linux Bash sessions and microservices → eliminates terminal tab chaos.
-- **One-Click Reusable Bash Commands:** Frequently executed commands are stored and launched without manual re-typing → saves hours every week and prevents CLI syntax mistakes.
-- **MySQL State Persistence:** Workspaces, labels, and command presets survive session interruptions → immediate operational continuity without rebuilding context.
-- **Parallel Session Monitoring:** Control and inspect multiple local apps simultaneously → higher engineering throughput for solo operators and lean technical teams.
-- **Zero-Bloat Bootstrap 5 UI:** Clean, responsive interface with zero heavy SPA overhead → instant responsiveness and zero learning curve.
-- **Lightweight Single-Operator Architecture:** Minimal resource footprint and low maintenance → immediate productivity ROI from day one.
+- **aaPanel-Style Live Dashboard (Vue 3 + TypeScript + Chart.js):** Real-time CPU/RAM KPI cards, 60s rolling line chart, and active listening ports sorted by startup time or port number.
+- **Isolated Socket.IO Multi-Namespace Telemetry (`/metrics`):** System metrics stream over a dedicated Socket.IO namespace throttled to 2s (only when clients are connected), keeping high-throughput `xterm.js` terminal streams completely unaffected.
+- **Linux `/proc` App Discovery:** Automatically resolves listening TCP ports to their actual project directory name and process startup timestamp without root privileges or extra npm dependencies.
+- **Centralized Multi-App Control & Quick Actions:** Filter dozens of shells in real time, jump directly to any terminal, send `Ctrl+C` (`SIGINT`), or execute quick commands (`npm run dev`) with a single click.
+- **Zero-DB Atomic Persistence:** Local atomic writes preserve sessions, custom colors, layout order, and reusable command presets across restarts.
+- **Island Architecture (Zero Bloat):** The Vue 3 + TypeScript dashboard is compiled via Vite into `/public/vue/` and mounted cleanly on an isolated DOM node, preserving instant responsiveness and full separation of concerns.
 
 ## High-Level Technology Stack
 
-- **Linux & Bash Shell:** Native execution layer providing direct, deterministic control over local processes, scripts, and system utilities.
-- **Node.js + Express:** Lightweight, event-driven backend runtime orchestrating local shell execution and dashboard endpoints.
-- **MySQL:** Reliable relational persistence for session configurations, command presets, and operational logs.
-- **Bootstrap 5:** Clean, responsive server-rendered UI designed for rapid operational clarity.
+- **Backend & Shell Orchestration:** Node.js, Express 5, `node-pty`, Socket.IO (multi-namespace `/` and `/metrics`), native Linux `/proc` & `ss` telemetry, atomic JSON persistence.
+- **Real-Time Dashboard (Island Architecture):** Vue 3 (Composition API, `<script setup lang="ts">`, `<Teleport>`, `<style scoped>`), TypeScript, Vite, Chart.js.
+- **Terminal & Workspace UI:** `xterm.js` (`xterm-addon-fit`), OSC 133 shell busy/idle detection, Bootstrap 5.
+- **Runtime Environment:** Linux (Ubuntu, Linux Mint, Debian) + native Bash shell (`/bin/bash`).
 
 ## Requirements
 
 - **Linux** Operating System (Ubuntu, Linux Mint, Debian, or compatible)
 - **Bash Shell** (`/bin/bash`)
 - **Node.js** (v18+ recommended)
-- **MySQL** (or MariaDB)
 
 ## Confidentiality Notice & B2B Inquiries
 
@@ -68,13 +66,13 @@ Managing multiple local Node.js, Python, or PHP services on a Linux workstation 
 <a name="-italiano"></a>
 ## 🇮🇹 ITALIANO
 
-# Web Terminal Hub — Orchestratore Locale di Processi Linux e Sessioni Bash
+# Web Terminal Hub — Orchestratore Locale di Processi Linux, Sessioni Bash e Monitor Real-Time
 
 ## Panoramica del Prodotto
 
-**Web Terminal Hub** è uno strumento di produttività operativa **local-first** progettato per ambienti **Linux** (con **shell Bash** attiva), pensato per consentire a sviluppatori, sistemisti e founder tecnici di gestire molteplici applicazioni locali, microservizi e comandi ricorrenti da un'unica interfaccia browser centralizzata.
+**Web Terminal Hub** è uno strumento di produttività operativa **local-first** progettato per ambienti **Linux** (con **shell Bash** attiva), pensato per consentire a sviluppatori, sistemisti e founder tecnici di gestire molteplici applicazioni locali, microservizi, comandi ricorrenti e telemetria di sistema da un'unica interfaccia browser centralizzata.
 
-Invece di disperdere il lavoro quotidiano tra decine di finestre di terminale, note sparse e procedure manuali ripetitive, l'operatore dispone di un hub locale ordinato in cui ogni servizio, comando salvato e sessione è organizzato, riutilizzabile e monitorabile in tempo reale.
+L'applicazione unisce uno spazio di lavoro multi-terminale deterministico (**Node.js + Express + `node-pty` + `xterm.js`**) a una dashboard di monitoraggio real-time collassabile in stile aaPanel costruita in **Vue 3 + TypeScript + Chart.js** con approccio **Island Architecture**: grafici live CPU/RAM, rilevazione porte TCP attive e controllo rapido dei processi senza appesantire né interferire con i flussi dei terminali.
 
 **Destinatari:** Sviluppatori e founder SaaS che gestiscono più applicazioni in autonomia, PMI, agenzie digitali e team operativi che vogliono ridurre il carico cognitivo e governare uno stack multi-servizio con la velocità di un intero team.
 
@@ -84,42 +82,40 @@ Chi lavora quotidianamente su workstation Linux con molteplici servizi Node.js, 
 
 - **Comandi digitati a mano decine di volte al giorno:** ridigitare flag di avvio, comandi di ispezione log e sequenze operative fa perdere tempo ed espone a errori manuali.
 - **Sessioni di lavoro sparse e non tracciate:** saltare continuamente da una scheda all'altra del terminale per capire quale servizio sia attivo consuma attenzione e rallenta il debug.
-- **Procedure ricorrenti non documentate:** i comandi critici restano sepolti nella cronologia della shell invece di essere salvati come preset pronti all'uso.
+- **Mancanza di visibilità su porte attive e picchi risorse:** capire quale progetto occupa una porta o sta saturando CPU/RAM richiede normalmente utility separate (`htop`, `ss`, `ps`).
 - **Perdita di stato dopo riavvii o interruzioni:** ogni riavvio costringe a ricostruire manualmente da zero l'intero contesto dei terminali aperti.
 
-**Web Terminal Hub** elimina questi attriti alla radice: i comandi Bash ricorrenti diventano risorse riutilizzabili con un clic, le sessioni restano organizzate per progetto e lo stato viene salvato su MySQL.
+**Web Terminal Hub** elimina questi attriti alla radice: i comandi Bash ricorrenti diventano risorse riutilizzabili con un clic, la telemetria live è integrata nella dashboard **Vue 3 + TypeScript** e lo stato persiste in modo atomico su JSON senza bisogno di database esterni.
 
 ## Come Funziona (Flusso Operativo Utente)
 
 1. **Avvio dell'hub locale:** L'operatore avvia il servizio Node.js sulla propria macchina Linux e apre la dashboard di controllo nel browser locale.
-2. **Organizzazione delle sessioni:** Le sessioni vengono create, etichettate e raggruppate per applicazione, progetto o ambiente, così ogni contesto è immediatamente riconoscibile.
-3. **Definizione dei comandi Bash ricorrenti:** Le sequenze eseguite di frequente vengono salvate una sola volta come comandi riutilizzabili, pronti per essere rilanciati con un clic senza ridigitazione.
-4. **Avvio e controllo parallelo:** L'operatore avvia, ferma e monitora più applicazioni e worker locali in parallelo da un'unica schermata.
-5. **Persistenza su MySQL:** Configurazioni, etichette e preset dei comandi restano salvati su database, consentendo di riprendere il lavoro esattamente dal punto in cui lo si era lasciato.
-6. **Risultato finale:** Meno tempo speso in operazioni ripetitive, zero errori da ridigitazione e pieno controllo su un ecosistema multi-app gestito anche da un solo operatore.
+2. **Monitoraggio Sistema e Porte Live (Vue 3 + TS):** Visualizza in tempo reale CPU %, RAM, Load Average, uptime, trend a 60 secondi su Chart.js e porte TCP in ascolto risolte al nome reale della cartella progetto tramite `/proc`.
+3. **Organizzazione delle sessioni:** Le sessioni vengono create, etichettate, raggruppate per colore e riordinate tramite drag-and-drop, con sidebar collassabile e comando unico per comprimere/espandere tutti i terminali.
+4. **Controllo rapido processi e comandi:** Dalla dashboard Vue 3 è possibile filtrare le shell, saltare subito al terminale desiderato, inviare `Ctrl+C` (`^C`) o lanciare comandi rapidi personalizzabili (es. `npm run dev`) con un clic.
+5. **Persistenza atomica su JSON:** Configurazioni, directory di lavoro, colori, altezze e preset dei comandi vengono salvati atomicamente su disco, senza dipendenze da database esterni.
 
 ## Funzionalità Principali & Vantaggi Operativi (ROI)
 
-- **Centralizzazione multi-app:** un'unica interfaccia browser per governare più sessioni Bash e microservizi locali → fine del caos tra finestre e schede sparse.
-- **Comandi Bash riutilizzabili con un clic:** le procedure frequenti si eseguono senza ridigitazione → ore di lavoro manuale risparmiate ogni settimana e drastica riduzione degli errori.
-- **Persistenza su MySQL:** sessioni e preset non si perdono tra una sessione e l'altra → continuità operativa immediata senza ricostruire il contesto.
-- **Gestione parallela delle sessioni:** più applicazioni locali controllate contemporaneamente → maggiore throughput operativo per singoli sviluppatori e team snelli.
-- **Interfaccia Bootstrap 5 leggera:** reattiva e priva di sovrastrutture pesanti → adozione immediata senza curva di apprendimento.
-- **Architettura snella a singolo operatore:** consumo minimo di risorse e manutenzione ridotta → ritorno sull'investimento immediato fin dal primo utilizzo.
+- **Dashboard Live stile aaPanel (Vue 3 + TypeScript + Chart.js):** Card KPI in tempo reale per CPU/RAM/Load/Shell, grafico a linee scorrevole sugli ultimi 60 secondi e lista porte attive ordinabile per orario di avvio o numero porta.
+- **Telemetria Socket.IO Isolata (`/metrics`):** Canale WebSocket dedicato con throttling a 2 secondi (attivo solo con client connessi), totalmente separato dal traffico `xterm.js` dei terminali.
+- **Rilevazione App via Linux `/proc`:** Associa automaticamente ogni porta in ascolto alla cartella del progetto e all'orario di avvio del processo senza privilegi root né librerie esterne.
+- **Controllo Multi-App con Azioni Rapide:** Ricerca istantanea tra decine di shell, salto diretto al terminale, invio `Ctrl+C` ed esecuzione immediata di comandi salvati o rapidi.
+- **Persistenza Atomica Zero-DB:** Salvataggio sicuro su file JSON locali per riprendere immediatamente il lavoro dopo ogni riavvio.
+- **Island Architecture:** La dashboard Vue 3 + TypeScript è compilata con Vite in `/public/vue/` e montata in isolamento, garantendo zero collisioni CSS/JS e massima reattività.
 
 ## Tecnologie Utilizzate (Ad Alto Livello)
 
-- **Linux & Bash Shell:** livello di esecuzione nativo che garantisce controllo diretto e deterministico su processi, script e demoni locali.
-- **Node.js + Express:** runtime backend leggero e reattivo per l'orchestrazione delle sessioni e delle rotte di controllo.
-- **MySQL:** database relazionale affidabile per la persistenza delle sessioni, dei comandi salvati e dei log operativi.
-- **Bootstrap 5:** interfaccia pulita e responsive per un controllo immediato delle attività.
+- **Backend & Orchestrazione Shell:** Node.js, Express 5, `node-pty`, Socket.IO (multi-namespace `/` e `/metrics`), telemetria nativa Linux (`os`, `/proc`, `ss`), persistenza atomica JSON.
+- **Dashboard Real-Time (Island Architecture):** Vue 3 (Composition API, `<script setup lang="ts">`, `<Teleport>`, `<style scoped>`), TypeScript, Vite, Chart.js.
+- **Workspace Terminali:** `xterm.js` (`xterm-addon-fit`), rilevazione stato shell `OSC 133`, Bootstrap 5.
+- **Ambiente:** Linux (Ubuntu, Linux Mint, Debian) + Bash (`/bin/bash`).
 
 ## Requisiti
 
 - Sistema operativo **Linux** (Ubuntu, Linux Mint, Debian o compatibili)
 - **Bash Shell** (`/bin/bash`)
 - **Node.js** (v18+ consigliata)
-- **MySQL** (o MariaDB)
 
 ## Nota di Riservatezza & Contatti B2B
 
