@@ -1,4 +1,4 @@
-# Web Terminal Hub — Local Linux Process, Bash Session & Real-Time System Orchestrator
+<img width="1063" height="794" alt="image" src="https://github.com/user-attachments/assets/7fd0b999-3f1d-4430-8953-328f4ba72c01" /># Web Terminal Hub — Local Linux Process, Bash Session & Real-Time System Orchestrator
 
 🇬🇧 / 🇺🇸 **ENGLISH** | [🇮🇹 Vai alla versione in Italiano](#-italiano)
 
@@ -24,6 +24,9 @@ Managing multiple local Node.js, Python, or PHP services on a Linux workstation 
 - **Context loss across restarts:** System reboots or interrupted work sessions force the operator to manually reconstruct the entire local workspace from scratch.
 
 **Web Terminal Hub** eliminates these frictions at the root: recurring Bash commands become reusable one-click assets, live system metrics and listening ports are surfaced in a **Vue 3 + TypeScript** dashboard, and session states persist atomically on disk with zero external database overhead.
+
+<img width="1063" height="794" alt="image" src="https://github.com/user-attachments/assets/9e98e6fd-97de-4978-8f2b-00f81357418d" />
+**Dashboard overview (interface localized in Italian for the domestic market).**
 
 ## Operator Workflow
 
@@ -86,6 +89,8 @@ Chi lavora quotidianamente su workstation Linux con molteplici servizi Node.js, 
 - **Perdita di stato dopo riavvii o interruzioni:** ogni riavvio costringe a ricostruire manualmente da zero l'intero contesto dei terminali aperti.
 
 **Web Terminal Hub** elimina questi attriti alla radice: i comandi Bash ricorrenti diventano risorse riutilizzabili con un clic, la telemetria live è integrata nella dashboard **Vue 3 + TypeScript** e lo stato persiste in modo atomico su JSON senza bisogno di database esterni.
+
+<img width="1063" height="794" alt="image" src="https://github.com/user-attachments/assets/1e7b4046-b816-45ac-ba9f-67d2feefa0cf" />
 
 ## Come Funziona (Flusso Operativo Utente)
 
