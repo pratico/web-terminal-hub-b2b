@@ -1,4 +1,4 @@
-<img width="1063" height="794" alt="image" src="https://github.com/user-attachments/assets/7fd0b999-3f1d-4430-8953-328f4ba72c01" /># Web Terminal Hub — Local Linux Process, Bash Session & Real-Time System Orchestrator
+# Web Terminal Hub — Local Linux Process, Bash Session & Real-Time System Orchestrator
 
 🇬🇧 / 🇺🇸 **ENGLISH** | [🇮🇹 Vai alla versione in Italiano](#-italiano)
 
